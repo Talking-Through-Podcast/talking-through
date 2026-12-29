@@ -1,0 +1,75 @@
+/* White page with the two brand colours. Green appears solely inside banner.jpg. */
+:root { --yellow: #f7e867; --purple: #553185; color-scheme: only light; }
+@font-face { font-family: Figtree; src: url(font.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; max-width: 1080px; min-height: 100vh;
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: #fff; color: var(--purple);
+  font: 500 16px/1.35 Figtree, system-ui, sans-serif;
+}
+html { background: #fff; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+
+header { padding: 12px 0 18px; }
+h1 { margin: 0 0 16px; }
+h1 img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; object-fit: cover; background: var(--yellow); border-radius: 12px; }
+
+input {
+  display: block; width: 100%; max-width: 560px; height: 46px; margin: 0 auto; padding: 0 18px;
+  font: inherit; color: var(--purple); background: transparent;
+  border: 2px solid var(--purple); border-radius: 23px; -webkit-appearance: none; appearance: none;
+}
+input::placeholder { color: var(--purple); opacity: 1; }
+input::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+aside {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin: 0 0 20px; padding: 14px 18px; border-radius: 14px;
+  background: var(--purple); color: var(--yellow);
+}
+aside p { flex: 1 1 220px; margin: 0; }
+button {
+  min-height: 44px; padding: 0 18px; font: inherit; cursor: pointer;
+  color: var(--purple); background: var(--yellow); border: 0; border-radius: 22px;
+}
+button.plain { color: var(--yellow); background: transparent; padding: 0 8px; }
+aside :focus-visible { outline-color: var(--yellow); }
+
+#status { margin: 0; text-align: center; padding: 0 0 6px; }
+#status:empty { display: none; }
+
+ol { list-style: none; margin: 0; padding: 0; }
+li + li { border-top: 1px solid var(--purple); }
+li a {
+  display: grid; grid-template-columns: 46% minmax(0, 1fr); gap: 14px; align-items: center;
+  padding: 14px 0; text-decoration: none; -webkit-tap-highlight-color: transparent;
+}
+li img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+  background: var(--purple); border-radius: 10px;
+}
+li span { overflow-wrap: anywhere; }
+li a:active img { opacity: .75; }
+
+/* The newest episode leads, full width. */
+li.lead a { display: block; padding-top: 0; }
+li.lead img { border-radius: 14px; }
+li.lead span { display: block; margin-top: 12px; font-size: 21px; font-weight: 700; line-height: 1.25; }
+
+footer { padding: 26px 0 8px; text-align: center; border-top: 1px solid var(--purple); }
+footer a { display: inline-block; padding: 10px; text-underline-offset: 4px; }
+
+@media (hover: hover) { li a:hover span { text-decoration: underline; text-underline-offset: 4px; } }
+
+@media (min-width: 720px) {
+  body { font-size: 19px; padding-left: 32px; padding-right: 32px; }
+  h1 img { aspect-ratio: 2560 / 424; border-radius: 16px; }
+  li a { grid-template-columns: 300px minmax(0, 1fr); gap: 26px; padding: 20px 0; }
+  li.lead a { display: grid; grid-template-columns: 58% minmax(0, 1fr); }
+  li.lead span { margin: 0; font-size: 30px; }
+}

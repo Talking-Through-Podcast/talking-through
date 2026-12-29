@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talking Through Podcast</title>
+<meta name="description" content="Every episode of the Talking Through Podcast. Tap one to watch it on YouTube.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Talking Through">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><img src="banner.jpg" width="2560" height="424" alt="Talking Through Podcast"></h1>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search episodes" aria-label="Search episodes" autocomplete="off" enterkeyhint="search">
+  </div>
+</header>
+
+<aside id="install" hidden>
+  <p id="install-text">Keep Talking Through on your phone.</p>
+  <button id="install-yes" type="button">Install app</button>
+  <button id="install-no" type="button" class="plain">Not now</button>
+</aside>
+
+<main>
+  <p id="status" role="status">Loading episodes…</p>
+  <ol id="list"></ol>
+</main>
+
+<footer>
+  <a href="https://www.youtube.com/@TalkingThroughYT" target="_blank" rel="noopener">Visit the YouTube channel</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
