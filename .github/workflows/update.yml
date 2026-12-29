@@ -1,0 +1,48 @@
+name: Update and publish app
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check YouTube for new episodes
+        run: python3 scripts/update_episodes.py
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+
+      - name: Save the new list
+        run: |
+          git diff --quiet episodes.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update episodes" episodes.json
+          git push
+
+      - name: Collect the app files
+        run: |
+          mkdir _site
+          cp -r index.html style.css app.js sw.js manifest.webmanifest episodes.json font.woff2 font-license.txt banner.jpg icons _site/
+
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4
